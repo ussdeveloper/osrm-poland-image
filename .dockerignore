@@ -1,0 +1,6 @@
+# Ignore local OSM/temporary files
+poland.osm.pbf
+*.log
+*.tmp
+*.bak
+__pycache__/

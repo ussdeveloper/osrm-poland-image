@@ -1,0 +1,39 @@
+INSTRUKCJA SZYBKIEGO STARTU
+===========================
+
+1. Utwórz repozytorium na GitHub:
+   - Nazwa: osrm-poland-image
+   - Konto: ussdeveloper (lub Twoje)
+   - Publiczne lub prywatne (później możesz zmienić widoczność pakietu)
+
+2. Wypchnij pliki do GitHub:
+
+   cd c:\Users\sulaco\Desktop\route-docker-image\osrm-poland-image
+   git init
+   git add .
+   git commit -m "Initial OSRM Poland image"
+   git branch -M main
+   git remote add origin https://github.com/ussdeveloper/osrm-poland-image.git
+   git push -u origin main
+
+3. Uruchom GitHub Actions workflow:
+   - Przejdź do: https://github.com/ussdeveloper/osrm-poland-image/actions
+   - Kliknij "Build and publish OSRM Poland image"
+   - Kliknij "Run workflow" → "Run workflow"
+   - Workflow zbuduje i opublikuje obraz (może zająć 30-120 minut)
+
+4. Ustaw widoczność obrazu (opcjonalnie, jeśli chcesz publiczny dostęp):
+   - Przejdź do: https://github.com/ussdeveloper?tab=packages
+   - Znajdź pakiet "osrm-poland"
+   - Package settings → Change visibility → Public
+
+5. Uruchom w Portainer:
+   - Containers → Add container
+   - Image: ghcr.io/ussdeveloper/osrm-poland:latest
+   - Port: 5000:5000
+   - Deploy
+
+UWAGI:
+- Workflow używa GITHUB_TOKEN (automatycznie dostępny) — nie musisz dodawać żadnych sekretów.
+- Obraz będzie duży (~5GB) — pierwsze pobranie zajmie trochę czasu.
+- Jeśli workflow przekroczy limit czasu GitHuba, możesz zbudować lokalnie i wypchnąć ręcznie (patrz README.md).

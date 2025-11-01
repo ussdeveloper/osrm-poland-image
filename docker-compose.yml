@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  osrm-poland:
+    image: ghcr.io/ussdeveloper/osrm-poland:latest
+    container_name: osrm-poland
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    # Optional: add memory limits if needed
+    # mem_limit: 4g
+    # memswap_limit: 4g
